@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WISCOD - Women Initiative for Sustainable Community Development</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#eb1b1b">
+    <link rel="shortcut icon" href="favicon.ico">
+    <meta name="msapplication-TileColor" content="#eb1b1b">
+    <meta name="msapplication-config" content="browserconfig.xml">
+    <meta name="theme-color" content="#eb1b1b">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html"><img src="logo.jpeg" alt="Logo" class="logo"></a>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+            <nav class="nav-links" id="navLinks">
+                <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+                <a href="programs.html"><i class="fas fa-project-diagram"></i> Programs</a>
+                <a href="activities.html"><i class="fas fa-calendar-alt"></i> Activities</a>
+                <a href="gallery.html"><i class="fas fa-image"></i> Gallery</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="donate.html" class="donate-btn"><i class="fas fa-heart"></i> Donate Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide active">
+                    <div class="slide-bg" style="background-image: url('images/activity4.JPG'); background-position: center 40%;"></div>
+                    <div class="slide-overlay"></div>
+                </div>
+                <div class="slide">
+                    <div class="slide-bg" style="background-image: url('images/ORT1.JPG'); background-position: center 40%;"></div>
+                    <div class="slide-overlay"></div>
+                </div>
+                <div class="slide">
+                    <div class="slide-bg" style="background-image: url('images/TLR7.JPG'); background-position: center 40%;"></div>
+                    <div class="slide-overlay"></div>
+                </div>
+                <div class="slide">
+                    <div class="slide-bg" style="background-image: url('images/CAT17.JPG'); background-position: center 40%;"></div>
+                    <div class="slide-overlay"></div>
+                </div>
+            </div>
+            <div class="slider-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
+            </div>
+        </div>
+
+        <div class="hero-content-wrapper">
+            <div class="hero-content">
+                <div class="hero-text" data-aos="fade-up" data-aos-duration="1000">
+                    <span class="hero-badge"><i class="fas fa-hands-helping"></i> Empowering Since 2004</span>
+                    <h1>Women Initiative for <span>Sustainable Community Development</span></h1>
+                    <p>Transforming lives through education, empowerment, and equality for women and girl-children in Nigeria.</p>
+                    <div class="hero-buttons">
+                        <a href="#about" class="btn-primary"><i class="fas fa-arrow-right"></i> Get Started</a>
+                        <a href="#programs" class="btn-outline"><i class="fas fa-play"></i> Our Programs</a>
+                    </div>
+                </div>
+                <div class="hero-stats" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="18">0</div>
+                        <div class="stat-label">Years of Service</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="7051">0</div>
+                        <div class="stat-label">Women Empowered</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="1112">0</div>
+                        <div class="stat-label">Men Empowered</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="8163">0</div>
+                        <div class="stat-label">Total People Reached</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="vision-mission">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Our Purpose</span>
+                <h2>Vision & Mission</h2>
+                <p>Guiding our commitment to sustainable community development</p>
+            </div>
+            <div class="vm-grid">
+                <div class="vm-card vision" data-aos="fade-right">
+                    <div class="vm-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>To create a society where women and the less privileged are empowered, self-reliant, and actively participate in sustainable community development.</p>
+                </div>
+                <div class="vm-card mission" data-aos="fade-left">
+                    <div class="vm-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>To drive value propositions for women, girl-children, and the less privileged through social and economic empowerment programs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-short" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content" data-aos="fade-right">
+                    <span class="section-tag">Who We Are</span>
+                    <h2>Making a Difference Since 2004</h2>
+                    <p>WISCOD is a Community Based Non-Profit Organization established in 2004 to address the issues of women and the less privileged in our society. We are non-political, interfaith, and focused on creating lasting change.</p>
+                    <div class="about-features">
+                        <div class="feature"><i class="fas fa-check-circle"></i> Community Based Organization</div>
+                        <div class="feature"><i class="fas fa-check-circle"></i> Non-Profit & Non-Political</div>
+                        <div class="feature"><i class="fas fa-check-circle"></i> Interfaith & Inclusive</div>
+                    </div>
+                    <a href="about.html" class="btn-primary"><i class="fas fa-arrow-right"></i> Learn More About Us</a>
+                </div>
+                <div class="about-image" data-aos="fade-left">
+                    <img src="./images/activity4.JPG" alt="About WISCOD">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Achievements Section -->
+    <section class="key-achievements">
+        <div class="container">
+
+            <div class="ka-header" data-aos="fade-up">
+                <div class="ka-eyebrow"><i class="fas fa-trophy"></i> Our Impact</div>
+                <h2>Key <span>Achievements</span></h2>
+                <p>Measurable results from over two decades of community-driven initiatives</p>
+            </div>
+
+            <div class="ka-stats">
+                <div class="ka-stat" data-aos="fade-up" data-aos-delay="0">
+                    <div class="ka-stat-icon"><i class="fas fa-hands-helping"></i></div>
+                    <div class="ka-stat-num"><span class="ka-counter" data-target="289">0</span></div>
+                    <div class="ka-stat-label">TBAs trained on Home Based Life Savings Skills</div>
+                </div>
+                <div class="ka-stat" data-aos="fade-up" data-aos-delay="80">
+                    <div class="ka-stat-icon"><i class="fas fa-female"></i></div>
+                    <div class="ka-stat-num"><span class="ka-counter" data-target="8163">0</span></div>
+                    <div class="ka-stat-label">People reached through community sensitization</div>
+                </div>
+                <div class="ka-stat" data-aos="fade-up" data-aos-delay="160">
+                    <div class="ka-stat-icon"><i class="fas fa-dove"></i></div>
+                    <div class="ka-stat-num"><span class="ka-counter" data-target="150">0</span></div>
+                    <div class="ka-stat-label">Women Peace Network groups established</div>
+                </div>
+                <div class="ka-stat" data-aos="fade-up" data-aos-delay="240">
+                    <div class="ka-stat-icon"><i class="fas fa-medkit"></i></div>
+                    <div class="ka-stat-num"><span class="ka-counter" data-target="7836">0</span></div>
+                    <div class="ka-stat-label">People tested for HIV/AIDS</div>
+                </div>
+            </div>
+
+            <div class="ka-list">
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text">Built capacities of <strong>289 TBAs</strong> on Home Based Life Savings Skills and Nutrition.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="50">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>360 Teenage Girls</strong> empowered with knowledge on Reproductive Health.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>18 Female Peer Educators</strong> equipped with essential knowledge to guide and mentor teenage girls.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="150">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>8,163 Women, girls, boys and men</strong> reached through community sensitization and celebrations.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>9,000 Reusable Pads</strong> produced and distributed during World Menstrual Hygiene Day.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="50">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text">Established <strong>150 Women Peace Network groups</strong> across conflict border communities.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>65 women</strong> now serve as community mediators.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="150">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>31 women</strong> included in traditional councils are actively participating in decision making.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>48 women</strong> joined local security groups and participate in community policing.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="50">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>16 women</strong> joined the Police Community Relation Committee (PCRC).</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>120 women</strong> enrolled in Basic and Post Literacy classes.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="150">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text">Skill Acquisition program trained <strong>135 women and girls</strong> empowered with starter packs.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text">HIV/AIDS testing and counseling center — <strong>7,836 people tested</strong>.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="50">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>20 People with Disabilities (PWD)</strong> empowered with livelihood activities.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>20 women</strong> supported with grants to boost their petty businesses.</div>
+                </div>
+                <div class="ka-item" data-aos="fade-up" data-aos-delay="150">
+                    <i class="fas fa-check-circle ka-item-icon"></i>
+                    <div class="ka-item-text"><strong>74 women</strong> grouped into Village Saving and Loan Associations (VSLA).</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+         <!-- Recent Activities Section - DYNAMIC -->
+    <section class="recent-activities">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag"><i class="fas fa-calendar-alt"></i> Recent Events</span>
+                <h2>Our Recent <span>Activities</span></h2>
+                <p>Creating lasting impact through community-driven initiatives</p>
+            </div>
+
+            <div id="dynamicActivitiesContainer">
+                <!-- Activities will be loaded dynamically from admin panel -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Programs -->
+    <section class="core-programs" id="programs">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">What We Do</span>
+                <h2>Our Core Programs</h2>
+                <p>Focused initiatives driving sustainable community development</p>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card" data-aos="flip-left" data-aos-delay="0">
+                    <div class="program-icon"><i class="fas fa-hand-peace"></i></div>
+                    <h3>Peace Building</h3>
+                    <p>Conflict transformation and peace building in border communities affected by conflicts.</p>
+                    <a href="programs.html" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="program-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="program-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Reproductive Health</h3>
+                    <p>Improved reproductive health and reduced spread of HIV/AIDS through education and awareness.</p>
+                    <a href="programs.html" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="program-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="program-icon"><i class="fas fa-book"></i></div>
+                    <h3>Education & Literacy</h3>
+                    <p>Education and literacy programmes for disadvantaged groups including girl-children.</p>
+                    <a href="programs.html" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="program-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="program-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Skill Acquisition</h3>
+                    <p>Women and youth empowerment through skill acquisition and livelihood programmes.</p>
+                    <a href="programs.html" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="success-stories">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Impact Stories</span>
+                <h2>Success Stories</h2>
+                <p>Real lives transformed through our programs</p>
+            </div>
+            <div class="stories-grid">
+                <div class="story-card" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="story-image"><i class="fas fa-user-circle"></i></div>
+                    <h3>From Shy to Shine: Firdausi's Story</h3>
+                    <p class="story-role">Girl-Child Education Advocate</p>
+                    <p>"I never knew my dreams will come true, I have developed confidence and I want to serve as role model to other girls in my community." - Firdausi Mustapha Ibrahim</p>
+                    <div class="story-quote"><i class="fas fa-quote-right"></i></div>
+                </div>
+                <div class="story-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="story-image"><i class="fas fa-user-circle"></i></div>
+                    <h3>Fatima's Success</h3>
+                    <p class="story-role">Skill Acquisition Graduate</p>
+                    <p>"Through WISCOD's tailoring program, I started my own business and now employ 3 other women. My family is self-sufficient."</p>
+                    <div class="story-quote"><i class="fas fa-quote-right"></i></div>
+                </div>
+                <div class="story-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="story-image"><i class="fas fa-user-circle"></i></div>
+                    <h3>Grace's Story</h3>
+                    <p class="story-role">Girl-Child Education Advocate</p>
+                    <p>"I returned to school through WISCOD's literacy program. Now I advocate for other girls to get an education."</p>
+                    <div class="story-quote"><i class="fas fa-quote-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section with Looping Carousel -->
+    <section class="partners-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Our Network</span>
+                <h2>Partners & Collaborators</h2>
+                <p>Organizations we have worked with to drive lasting community impact</p>
+            </div>
+        </div>
+        
+        <div class="carousel-wrapper">
+            <div class="carousel-track">
+                <!-- Logo Set 1 -->
+                <div class="carousel-item">
+                    <img src="images/partners/un-women-logo.png" alt="UN Women" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=UN'">
+                    <span>UN Women</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/WFWI.jpeg" alt="Women for Women International" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=WFWI'">
+                    <span>Women for Women Int'l</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/NSRP.jpg" alt="NSRP" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=NSRP'">
+                    <span>NSRP</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/SFH.jpg" alt="SFH" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=SFH'">
+                    <span>Society for Family Health</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/Nigeria US Embassy .png" alt="US Embassy" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=US'">
+                    <span>US Embassy</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/National Human Right Commission (NHRC).png" alt="NHRC" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=NHRC'">
+                    <span>NHRC</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/Plateau State Gender and Equal Opportunity Commission.jpg" alt="Gender Commission" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=GEC'">
+                    <span>Gender Commission</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/Ministry of Women Affairs and Social Development .jpg" alt="Ministry of Women Affairs" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=MWA'">
+                    <span>Ministry of Women Affairs</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/adult-education-logo.png" alt="Adult Education" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=ANE'">
+                    <span>Adult Education Agency</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/wps-logo.png" alt="WPS Network" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=WPS'">
+                    <span>WPS Network</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/pppn.jpg" alt="PPPN" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=PPPN'">
+                    <span>PPPN</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/Women Situation Room Nigeria (WSRN).png" alt="WSRN" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=WSRN'">
+                    <span>WSRN</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/gecorn-logo.png" alt="GECORN" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=GECORN'">
+                    <span>GECORN</span>
+                </div>
+                <div class="carousel-item">
+    <a href="https://mcc.org/" target="_blank" rel="noopener noreferrer" class="partner-link">
+        <img src="images/partners/Mennonite_Central_Committee_logo_PNG6.png"
+             alt="MCC"
+             class="partner-logo"
+             onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=MCC'">
+        <span>MCC</span>
+    </a>
+</div>
+
+<div class="carousel-item">
+    <a href="https://www.jdpcjos.org/" target="_blank" rel="noopener noreferrer" class="partner-link">
+        <img src="images/partners/JDPC LOGO.JPG.jpeg"
+             alt="JDPC JOS"
+             class="partner-logo"
+             onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=JDPC'">
+        <span>JDPC JOS</span>
+    </a>
+</div>
+                <div class="carousel-item">
+                    <img src="images/partners/faf-logo.png" alt="FAF" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=FAF'">
+                    <span>FAF</span>
+                </div>
+                
+                <!-- Duplicate set for seamless looping -->
+                <div class="carousel-item">
+                    <img src="images/partners/un-women-logo.png" alt="UN Women" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=UN'">
+                    <span>UN Women</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/WFWI.jpeg" alt="Women for Women International" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=WFWI'">
+                    <span>Women for Women Int'l</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/NSRP.jpg" alt="NSRP" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=NSRP'">
+                    <span>NSRP</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/SFH.jpg" alt="SFH" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=SFH'">
+                    <span>Society for Family Health</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/Nigeria US Embassy .png" alt="US Embassy" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=US'">
+                    <span>US Embassy</span>
+                </div>
+                <div class="carousel-item">
+                    <img src="images/partners/National Human Right Commission (NHRC).png" alt="NHRC" class="partner-logo" onerror="this.src='https://placehold.co/80x80/eb1b1b/white?text=NHRC'">
+                    <span>NHRC</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2>Join Us in Making a Difference</h2>
+                <p>Your support helps us empower more women and transform more communities</p>
+                <div class="cta-buttons">
+                    <a href="donate.html" class="btn-donate"><i class="fas fa-heart"></i> Donate Now</a>
+                    <a href="#contact" class="btn-contact"><i class="fas fa-envelope"></i> Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="logo.jpeg" alt="WISCOD Logo" class="footer-logo">
+                    <p>Empowering women and the less privileged for sustainable community development since 2004.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="programs.html"><i class="fas fa-chevron-right"></i> Programs</a></li>
+                        <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Our Programs</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Peace Building</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Reproductive Health</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Education & Literacy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Skill Acquisition</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WISCOD. All rights reserved. | Women Initiative for Sustainable Community Development</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+    // Counter animation for .ka-counter elements
+    const kaCounters = document.querySelectorAll('.ka-counter');
+    const kaObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 1800;
+            const start = performance.now();
+            const tick = (now) => {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(eased * target).toLocaleString();
+                if (progress < 1) requestAnimationFrame(tick);
+                else el.textContent = target.toLocaleString();
+            };
+            requestAnimationFrame(tick);
+            kaObserver.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+    kaCounters.forEach(c => kaObserver.observe(c));
+    </script>
+    <script>
+    // SHORTCUT: Press Ctrl + Shift + A to open Admin Panel
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+            window.open('admin/login.html', '_blank');
+        }
+    });
+</script>
+<script>
+    // ========== DYNAMIC RECENT ACTIVITIES - LOAD FROM DATABASE ==========
+
+    async function loadRecentActivities() {
+        const container = document.getElementById('dynamicActivitiesContainer');
+        if (!container) return;
+
+        // Show loading state
+        container.innerHTML = `
+            <div style="text-align:center; padding:3rem;">
+                <i class="fas fa-spinner fa-spin" style="font-size:2.5rem; color:#eb1b1b; margin-bottom:1rem; display:block;"></i>
+                <p>Loading activities...</p>
+            </div>
+        `;
+
+        try {
+            const res = await fetch('admin/activities.php');
+            const json = await res.json();
+
+            if (!json.success) throw new Error(json.message || 'Failed to load');
+
+            const activities = json.data;
+
+            if (activities.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:3rem;">
+                        <i class="fas fa-calendar-alt" style="font-size:3rem; color:#eb1b1b; margin-bottom:1rem; display:block;"></i>
+                        <h3>No activities yet</h3>
+                        <p>Check back soon for updates on our recent events!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+
+            for (let i = 0; i < activities.length; i++) {
+                const activity = activities[i];
+                const highlightsArray = activity.highlights
+                    ? activity.highlights.split(',').map(h => h.trim())
+                    : [];
+                const isReverse = i % 2 === 1;
+
+                // Parse date display
+                let dayDisplay = '', monthDisplay = '', yearDisplay = '';
+                if (activity.date) {
+                    const parts = activity.date.split(' ');
+                    dayDisplay   = parts[0] || '';
+                    monthDisplay = parts[1] || '';
+                    yearDisplay  = parts[2] || '';
+                }
+
+                html += `
+                    <div class="activity-card" data-aos="fade-up" data-aos-delay="${i * 100}">
+                        <div class="activity-card-inner ${isReverse ? 'reverse' : ''}">
+                            <div class="activity-date">
+                                <div class="date-box">
+                                    <span class="day">${escapeHtml(dayDisplay)}</span>
+                                    ${monthDisplay ? `<span class="month">${escapeHtml(monthDisplay)}</span>` : ''}
+                                    ${yearDisplay  ? `<span class="year">${escapeHtml(yearDisplay)}</span>`  : ''}
+                                </div>
+                                <div class="date-line"></div>
+                            </div>
+
+                            <div class="activity-gallery">
+                                <div class="gallery-grid ${isReverse ? 'reverse-grid' : ''}">
+                                    <div class="gallery-item main-item">
+                                        <img src="${activity.image1 || 'https://placehold.co/600x500/eb1b1b/white?text=WISCOD'}"
+                                             alt="${escapeHtml(activity.title)}"
+                                             onerror="this.src='https://placehold.co/600x500/eb1b1b/white?text=WISCOD'">
+                                        <div class="item-overlay">
+                                            <i class="fas fa-search-plus"></i>
+                                            <span>View Photo</span>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-sub">
+                                        <div class="gallery-item sub-item">
+                                            <img src="${activity.image2 || activity.image1 || 'https://placehold.co/300x300/eb1b1b/white?text=WISCOD'}"
+                                                 alt="${escapeHtml(activity.title)}"
+                                                 onerror="this.src='https://placehold.co/300x300/eb1b1b/white?text=WISCOD'">
+                                            <div class="item-overlay">
+                                                <i class="fas fa-search-plus"></i><span>View</span>
+                                            </div>
+                                        </div>
+                                        <div class="gallery-item sub-item">
+                                            <img src="${activity.image3 || activity.image1 || 'https://placehold.co/300x300/eb1b1b/white?text=WISCOD'}"
+                                                 alt="${escapeHtml(activity.title)}"
+                                                 onerror="this.src='https://placehold.co/300x300/eb1b1b/white?text=WISCOD'">
+                                            <div class="item-overlay">
+                                                <i class="fas fa-search-plus"></i><span>View</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="activity-info">
+                                <div class="info-badge">
+                                    <i class="${activity.icon || 'fas fa-calendar-alt'}"></i>
+                                    ${escapeHtml(activity.badge || 'Event')}
+                                </div>
+                                <h3>${escapeHtml(activity.title)}</h3>
+                                <p>${escapeHtml(activity.description)}</p>
+                                <div class="info-stats">
+                                    ${highlightsArray.map(h => `
+                                        <div class="stat">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>${escapeHtml(h)}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="info-hover">
+                                    <span>Learn More <i class="fas fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            setTimeout(initActivityGallery, 100);
+
+            // Re-run AOS on new elements if AOS is loaded
+            if (window.AOS) AOS.refresh();
+
+        } catch (err) {
+            console.error('Activities load error:', err);
+            container.innerHTML = `
+                <div style="text-align:center; padding:3rem;">
+                    <i class="fas fa-exclamation-circle" style="font-size:2.5rem; color:#eb1b1b; margin-bottom:1rem; display:block;"></i>
+                    <h3>Could not load activities</h3>
+                    <p>Please try refreshing the page.</p>
+                </div>
+            `;
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // ---- Lightbox / Gallery (unchanged) ----
+    function initActivityGallery() {
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        let currentImages = [], currentIndex = 0;
+
+        function getAllImages() {
+            return [...document.querySelectorAll('.gallery-item img')].map(img => ({
+                src: img.src,
+                caption: img.alt || 'WISCOD Activity'
+            }));
+        }
+
+        function openLightbox(images, index) {
+            createLightboxIfNeeded();
+            currentImages = images;
+            currentIndex  = index;
+            const lb      = document.querySelector('.activity-lightbox');
+            const lbImg   = lb.querySelector('.lightbox-img');
+            const lbCap   = lb.querySelector('.lightbox-caption');
+
+            lbImg.src   = currentImages[currentIndex].src;
+            lbCap.textContent = currentImages[currentIndex].caption;
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            lb.querySelector('.lightbox-close').onclick = () => { lb.classList.remove('active'); document.body.style.overflow = ''; };
+            lb.querySelector('.lightbox-overlay').onclick = () => { lb.classList.remove('active'); document.body.style.overflow = ''; };
+            lb.querySelector('.lightbox-prev').onclick = () => {
+                currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+                lbImg.src = currentImages[currentIndex].src;
+                lbCap.textContent = currentImages[currentIndex].caption;
+            };
+            lb.querySelector('.lightbox-next').onclick = () => {
+                currentIndex = (currentIndex + 1) % currentImages.length;
+                lbImg.src = currentImages[currentIndex].src;
+                lbCap.textContent = currentImages[currentIndex].caption;
+            };
+        }
+
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => openLightbox(getAllImages(), index));
+        });
+    }
+
+    function createLightboxIfNeeded() {
+        if (document.querySelector('.activity-lightbox')) return;
+        const lb = document.createElement('div');
+        lb.className = 'activity-lightbox';
+        lb.innerHTML = `
+            <div class="lightbox-overlay"></div>
+            <div class="lightbox-content">
+                <button class="lightbox-close"><i class="fas fa-times"></i></button>
+                <button class="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+                <img src="" alt="Full view" class="lightbox-img">
+                <button class="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+                <div class="lightbox-caption"></div>
+            </div>
+        `;
+        document.body.appendChild(lb);
+    }
+
+    // Load on DOM ready
+    document.addEventListener('DOMContentLoaded', loadRecentActivities);
+</script>
+</body>
+</html>

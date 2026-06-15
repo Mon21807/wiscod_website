@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gallery - WISCOD</title>
+
+<!-- Favicon - Logo in Browser Tab -->
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="mask-icon" href="safari-pinned-tab.svg" color="#eb1b1b">
+<link rel="shortcut icon" href="favicon.ico">
+<meta name="msapplication-TileColor" content="#eb1b1b">
+<meta name="msapplication-config" content="browserconfig.xml">
+<meta name="theme-color" content="#eb1b1b">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="gallery-style.css">
+</head>
+
+<body>
+
+    <!-- Lightbox -->
+    <div class="lb-overlay" id="lbOverlay">
+        <button class="lb-close" id="lbClose"><i class="fas fa-times"></i></button>
+        <button class="lb-nav lb-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+        <img src="" alt="" class="lb-img" id="lbImg">
+        <button class="lb-nav lb-next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
+        <div class="lb-caption" id="lbCaption"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav">
+            <img src="logo.jpeg" alt="Logo" class="logo">
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+                <a href="programs.html"><i class="fas fa-project-diagram"></i> Programs</a>
+                <a href="activities.html"><i class="fas fa-calendar-alt"></i> Activities</a>
+                <a href="gallery.html" class="active"><i class="fas fa-image"></i> Gallery</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="donate.html" class="donate-btn"><i class="fas fa-heart"></i> Donate Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container page-header-content">
+            <div class="page-header-text" data-aos="fade-up" data-aos-duration="1000">
+                <span class="header-badge"><i class="fas fa-camera"></i> Our Moments</span>
+                <h1>Our <span>Gallery</span></h1>
+                <p>Capturing moments of impact, empowerment, and community transformation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+
+            <div class="section-heading" data-aos="fade-up">
+                <div class="eyebrow"><i class="fas fa-images"></i> Visual Journey</div>
+                <h2>Moments That <em>Inspire</em></h2>
+                <p>Explore our visual story of empowering women and transforming communities</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="category-filter" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="activities">Activities</button>
+                <button class="filter-btn" data-filter="advocacy">Advocacy</button>
+                <button class="filter-btn" data-filter="catering">Catering</button>
+                <button class="filter-btn" data-filter="cbt">Capacity Building</button>
+                <button class="filter-btn" data-filter="coaching">Coaching</button>
+                <button class="filter-btn" data-filter="cosmetology">Cosmetology</button>
+                <button class="filter-btn" data-filter="evg">VGN Engagement</button>
+                <button class="filter-btn" data-filter="grant">Grants</button>
+                <button class="filter-btn" data-filter="literacy">Literacy</button>
+                <button class="filter-btn" data-filter="makeup">Makeup & Hair</button>
+                <button class="filter-btn" data-filter="mcc">MCC Program</button>
+                <button class="filter-btn" data-filter="orientation">Orientation</button>
+                <button class="filter-btn" data-filter="tailoring">Tailoring</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid" data-aos="fade-up">
+                <!-- Activities (1-4) -->
+                <div class="gallery-item" data-category="activities">
+                    <img src="./images/activity1.JPG" alt="Activities">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Activisim</h4>
+                            <p>Community Engagement</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="activities">
+                    <img src="./images/activity2.JPG" alt="Activities">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Activisim</h4>
+                            <p>Women Empowerment</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="activities">
+                    <img src="./images/activity3.JPG" alt="Activities">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Activisim</h4>
+                            <p>Community Outreach</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="activities">
+                    <img src="./images/activity4.JPG" alt="Activities">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Activisim</h4>
+                            <p>Peace Building</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advocacy (1-4) -->
+                <div class="gallery-item" data-category="advocacy">
+                    <img src="./images/advocacy1.JPG" alt="Advocacy">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Advocacy</h4>
+                            <p>PHC Visit</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="advocacy">
+                    <img src="./images/advocacy2.JPG" alt="Advocacy">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Advocacy</h4>
+                            <p>Stakeholder Meeting</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="advocacy">
+                    <img src="./images/advocacy3.JPG" alt="Advocacy">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Advocacy</h4>
+                            <p>Community Dialogue</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="advocacy">
+                    <img src="./images/advocacy4.JPG" alt="Advocacy">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Advocacy</h4>
+                            <p>Policy Engagement</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catering (1-17) - Sample of 6 -->
+                <div class="gallery-item" data-category="catering">
+                    <img src="./images/CAT1.JPG" alt="Catering">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Catering</h4>
+                            <p>Skills Acquisition</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="catering">
+                    <img src="./images/CAT2.JPG" alt="Catering">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Catering</h4>
+                            <p>Food Preparation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="catering">
+                    <img src="./images/CAT3.JPG" alt="Catering">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Catering</h4>
+                            <p>Baking Class</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="catering">
+                    <img src="./images/CAT4.JPG" alt="Catering">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Catering</h4>
+                            <p>Culinary Training</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="catering">
+                    <img src="./images/CAT5.JPG" alt="Catering">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Catering</h4>
+                            <p>Food Business</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="catering">
+                    <img src="./images/CAT6.JPG" alt="Catering">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Catering</h4>
+                            <p>Catering Workshop</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CBT/Capacity Building (1-6) -->
+                <div class="gallery-item" data-category="cbt">
+                    <img src="./images/cbt1.JPG" alt="CBT">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Capacity Building</h4>
+                            <p>Training Session</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cbt">
+                    <img src="./images/cbt2.JPG" alt="CBT">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Capacity Building</h4>
+                            <p>Workshop</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cbt">
+                    <img src="./images/cbt3.JPG" alt="CBT">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Capacity Building</h4>
+                            <p>Leadership Training</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cbt">
+                    <img src="./images/cbt4.JPG" alt="CBT">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Capacity Building</h4>
+                            <p>Peer Education</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cbt">
+                    <img src="./images/cbt5.JPG" alt="CBT">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Capacity Building</h4>
+                            <p>Skill Development</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cbt">
+                    <img src="./images/cbt6.JPG" alt="CBT">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Capacity Building</h4>
+                            <p>Community Training</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coaching (1-6) -->
+                <div class="gallery-item" data-category="coaching">
+                    <img src="./images/coaching1.jpg" alt="Coaching">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Coaching</h4>
+                            <p>Mentoring Session</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="coaching">
+                    <img src="./images/coaching2.jpg" alt="Coaching">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Coaching</h4>
+                            <p>One-on-One Mentoring</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="coaching">
+                    <img src="./images/coaching3.jpg" alt="Coaching">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Coaching</h4>
+                            <p>Group Coaching</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="coaching">
+                    <img src="./images/coaching4.jpg" alt="Coaching">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Coaching</h4>
+                            <p>Leadership Mentoring</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="coaching">
+                    <img src="./images/coaching5.jpg" alt="Coaching">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Coaching</h4>
+                            <p>Empowerment Coaching</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="coaching">
+                    <img src="./images/coaching6.jpg" alt="Coaching">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Coaching</h4>
+                            <p>Graduation Ceremony</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cosmetology (1-4) -->
+                <div class="gallery-item" data-category="cosmetology">
+                    <img src="./images/COSMETOLOGY1.JPG" alt="Cosmetology">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Cosmetology</h4>
+                            <p>Beauty Training</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cosmetology">
+                    <img src="./images/COSMETOLOGY2.JPG" alt="Cosmetology">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Cosmetology</h4>
+                            <p>Practical Session</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cosmetology">
+                    <img src="./images/COSMETOLOGY3.JPG" alt="Cosmetology">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Cosmetology</h4>
+                            <p>Certification</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cosmetology">
+                    <img src="./images/COSMETOLOGY4.JPG" alt="Cosmetology">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Cosmetology</h4>
+                            <p>Graduation Day</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EVG/VGN Engagement (1-4) -->
+                <div class="gallery-item" data-category="evg">
+                    <img src="./images/EVG1.JPG" alt="VGN Engagement">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>VGN Engagement</h4>
+                            <p>Community Security</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="evg">
+                    <img src="./images/EVG2.JPG" alt="VGN Engagement">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>VGN Engagement</h4>
+                            <p>Peace Meeting</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="evg">
+                    <img src="./images/EVG3.JPG" alt="VGN Engagement">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>VGN Engagement</h4>
+                            <p>Security Dialogue</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="evg">
+                    <img src="./images/EVG4.JPG" alt="VGN Engagement">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>VGN Engagement</h4>
+                            <p>Community Policing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grant (1-3) -->
+                <div class="gallery-item" data-category="grant">
+                    <img src="./images/GRANT1.JPG" alt="Grant">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Grants</h4>
+                            <p>Award Ceremony</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="grant">
+                    <img src="./images/GRANT2.JPG" alt="Grant">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Grants</h4>
+                            <p>Business Support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="grant">
+                    <img src="./images/GRANT3.JPG" alt="Grant">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Grants</h4>
+                            <p>Women Entrepreneurs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Literacy (1-3) -->
+                <div class="gallery-item" data-category="literacy">
+                    <img src="./images/LIT1.JPG" alt="Literacy">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Literacy</h4>
+                            <p>Adult Education</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="literacy">
+                    <img src="./images/LIT2.JPG" alt="Literacy">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Literacy</h4>
+                            <p>Reading Class</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="literacy">
+                    <img src="./images/LIT3.JPG" alt="Literacy">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Literacy</h4>
+                            <p>Numeracy Skills</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Make Up (1-11) - Sample of 6 -->
+                <div class="gallery-item" data-category="makeup">
+                    <img src="./images/MAKE_UP1.JPG" alt="Make Up">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Makeup & Hair</h4>
+                            <p>Beauty Training</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="makeup">
+                    <img src="./images/MAKE_UP2.JPG" alt="Make Up">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Makeup & Hair</h4>
+                            <p>Hair Dressing</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="makeup">
+                    <img src="./images/MAKE_UP3.JPG" alt="Make Up">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Makeup & Hair</h4>
+                            <p>Practical Session</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="makeup">
+                    <img src="./images/MAKE_UP4.JPG" alt="Make Up">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Makeup & Hair</h4>
+                            <p>Makeup Artistry</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="makeup">
+                    <img src="./images/MAKE_UP5.JPG" alt="Make Up">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Makeup & Hair</h4>
+                            <p>Bridal Makeup</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="makeup">
+                    <img src="./images/MAKE_UP6.JPG" alt="Make Up">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Makeup & Hair</h4>
+                            <p>Certification</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MCC Program (1-13) - Sample of 8 -->
+                <div class="gallery-item" data-category="mcc">
+                    <img src="./images/MCC_2021_1.jpg" alt="MCC">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>MCC Program</h4>
+                            <p>Menstrual Hygiene</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="mcc">
+                    <img src="./images/MCC_2021_2.jpg" alt="MCC">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>MCC Program</h4>
+                            <p>Health Awareness</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="mcc">
+                    <img src="./images/MCC_2021_3.jpg" alt="MCC">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>MCC Program</h4>
+                            <p>Pad Distribution</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="mcc">
+                    <img src="./images/MCC_2021_4.jpg" alt="MCC">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>MCC Program</h4>
+                            <p>School Outreach</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="mcc">
+                    <img src="./images/MCC_2022_1.jpg" alt="MCC">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>MCC Program</h4>
+                            <p>Community Meeting</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="mcc">
+                    <img src="./images/MCC_2022_2.jpg" alt="MCC">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>MCC Program</h4>
+                            <p>Teenage Girls Session</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="mcc">
+                    <img src="./images/MCC_2022_3.jpg" alt="MCC">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>MCC Program</h4>
+                            <p>Hygiene Education</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="mcc">
+                    <img src="./images/MCC_2022_4.jpg" alt="MCC">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>MCC Program</h4>
+                            <p>Empowerment Session</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orientation (1-5) -->
+                <div class="gallery-item" data-category="orientation">
+                    <img src="./images/ORT1.JPG" alt="Orientation">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Orientation</h4>
+                            <p>Welcome Session</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="orientation">
+                    <img src="./images/ORT2.JPG" alt="Orientation">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Orientation</h4>
+                            <p>Program Introduction</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="orientation">
+                    <img src="./images/ORT3.JPG" alt="Orientation">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Orientation</h4>
+                            <p>Participant Briefing</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="orientation">
+                    <img src="./images/ORT4.JPG" alt="Orientation">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Orientation</h4>
+                            <p>Training Kickoff</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="orientation">
+                    <img src="./images/ORT5.JPG" alt="Orientation">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Orientation</h4>
+                            <p>Group Orientation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tailoring (1-10) -->
+                <div class="gallery-item" data-category="tailoring">
+                    <img src="./images/TLR1.JPG" alt="Tailoring">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Tailoring</h4>
+                            <p>Sewing Class</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="tailoring">
+                    <img src="./images/TLR2.JPG" alt="Tailoring">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Tailoring</h4>
+                            <p>Fashion Design</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="tailoring">
+                    <img src="./images/TLR3.JPG" alt="Tailoring">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Tailoring</h4>
+                            <p>Pattern Making</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="tailoring">
+                    <img src="./images/TLR4.JPG" alt="Tailoring">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Tailoring</h4>
+                            <p>Garment Construction</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="tailoring">
+                    <img src="./images/TLR5.JPG" alt="Tailoring">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Tailoring</h4>
+                            <p>Fashion Show</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="tailoring">
+                    <img src="./images/TLR6.JPG" alt="Tailoring">
+                    <div class="item-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-search-plus"></i>
+                            <h4>Tailoring</h4>
+                            <p>Graduation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults">
+                <i class="fas fa-images"></i>
+                <h3>No images found</h3>
+                <p>Try selecting a different category</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Stats Section -->
+    <section class="impact-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-box" data-aos="fade-up" data-aos-delay="0">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="stat-number" data-target="18">0</div>
+                <div class="stat-label">Years of Service</div>
+            </div>
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-icon"><i class="fas fa-female"></i></div>
+                <div class="stat-number" data-target="7051">0</div>
+                <div class="stat-label">Women Empowered</div>
+            </div>
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-icon"><i class="fas fa-male"></i></div>
+                <div class="stat-number" data-target="1112">0</div>
+                <div class="stat-label">Men Empowered</div>
+            </div>
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <div class="stat-number" data-target="8163">0</div>
+                <div class="stat-label">Total People Reached</div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2>Support Our Work</h2>
+                <p>Your donation helps us capture more moments of empowerment and transformation</p>
+                <div class="cta-buttons">
+                    <a href="donate.html" class="btn-primary"><i class="fas fa-heart"></i> Donate Now</a>
+                    <a href="contact.html" class="btn-outline"><i class="fas fa-envelope"></i> Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="logo.jpeg" alt="WISCOD Logo" class="footer-logo">
+                    <p>Empowering women and the less privileged for sustainable community development since 2004.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="programs.html"><i class="fas fa-chevron-right"></i> Programs</a></li>
+                        <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Our Programs</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Peace Building</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Reproductive Health</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Education & Literacy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Skill Acquisition</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WISCOD. All rights reserved. | Women Initiative for Sustainable Community Development</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="gallery-script.js"></script>
+</body>
+
+</html>

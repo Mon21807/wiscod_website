@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Contact Us - WISCOD</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#eb1b1b">
+    <link rel="shortcut icon" href="favicon.ico">
+    <meta name="msapplication-TileColor" content="#eb1b1b">
+    <meta name="msapplication-config" content="browserconfig.xml">
+    <meta name="theme-color" content="#eb1b1b">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="contact-style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav">
+            <img src="logo.jpeg" alt="Logo" class="logo">
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+                <a href="programs.html"><i class="fas fa-project-diagram"></i> Programs</a>
+                <a href="activities.html"><i class="fas fa-calendar-alt"></i> Activities</a>
+                <a href="gallery.html"><i class="fas fa-image"></i> Gallery</a>
+                <a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="donate.html" class="donate-btn"><i class="fas fa-heart"></i> Donate Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container page-header-content">
+            <div class="page-header-text" data-aos="fade-up" data-aos-duration="1000">
+                <span class="header-badge"><i class="fas fa-envelope"></i> Get In Touch</span>
+                <h1>Contact <span>Us</span></h1>
+                <p>We'd love to hear from you. Reach out for inquiries, partnerships, or support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-page-section">
+        <div class="container">
+            <div class="contact-wrapper">
+
+                <!-- Contact Info Card (SAME - No Changes) -->
+                <div class="contact-info-card" data-aos="fade-right" data-aos-duration="800">
+                    <div class="info-header">
+                        <div class="info-icon"><i class="fas fa-comment-dots"></i></div>
+                        <h2>Let's Connect</h2>
+                        <p>We're here to answer your questions and discuss how you can get involved</p>
+                    </div>
+
+                    <div class="info-details">
+                        <div class="info-item">
+                            <div class="info-icon-box">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-text">
+                                <h4>Visit Us</h4>
+                                <p>No T55 Ubyel behind NNPC filing station, opposite Uni Jos permanent site 2nd gate, along Faring Gada Road, Jos</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon-box">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="info-text">
+                                <h4>Call Us</h4>
+                                <p>Amina Ahmed: <a href="tel:+2348069248865">+234 8069248865</a></p>
+                                <p>Alternative: <a href="tel:+2348029030815">+234 8029030815</a></p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon-box">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-text">
+                                <h4>Email Us</h4>
+                                <p><a href="mailto:wiscod04@gmail.com">wiscod04@gmail.com</a></p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon-box">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="info-text">
+                                <h4>Working Hours</h4>
+                                <p>Monday - Friday: 7:00 AM - 4:00 PM</p>
+                                <p>Saturday: Closed</p>
+                                <p>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-social">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                                <!-- Contact Form Card -->
+                <div class="contact-form-card" data-aos="fade-left" data-aos-duration="800">
+                    <div class="form-header">
+                        <div class="form-icon"><i class="fas fa-paper-plane"></i></div>
+                        <h2>Send a Message</h2>
+                        <p>Fill out the form and we'll get back to you within 24 hours</p>
+                    </div>
+
+                    <form id="contactForm" class="contact-form" method="POST" action="mail.php">
+                        <!-- Name fields side by side -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="firstName" name="firstName" placeholder=" " required>
+                                <label for="firstName">First Name</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="lastName" name="lastName" placeholder=" " required>
+                                <label for="lastName">Last Name</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="email" id="contactEmail" name="contactEmail" placeholder=" " required>
+                            <label for="contactEmail">Email Address</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="subject" name="subject" placeholder=" " required>
+                            <label for="subject">Subject</label>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea id="contactMessage" name="contactMessage" rows="5" placeholder=" " required></textarea>
+                            <label for="contactMessage">Your Message</label>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span class="btn-spinner"></span>
+                            <i class="fas fa-paper-plane btn-icon"></i>
+                            <span class="btn-text">Send Message</span>
+                        </button>
+                    </form>
+
+                    <div class="form-success" id="formSuccess">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Message Sent Successfully!</h3>
+                        <p>Thank you for reaching out. We'll get back to you soon.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section (SAME - No Changes) -->
+            <div class="map-section" data-aos="fade-up" data-aos-duration="800">
+                <div class="map-header">
+                    <i class="fas fa-map"></i>
+                    <h3>Find Us Here</h3>
+                </div>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.123456789012!2d8.8932!3d9.8965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOjDCsDUzJzQ3LjQiTiA4wrA1Myc1Ni4zIkU!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Stats Section (SAME - No Changes) -->
+    <section class="impact-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-box" data-aos="fade-up" data-aos-delay="0">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="stat-number" data-target="18">0</div>
+                <div class="stat-label">Years of Service</div>
+            </div>
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-icon"><i class="fas fa-female"></i></div>
+                <div class="stat-number" data-target="7051">0</div>
+                <div class="stat-label">Women Empowered</div>
+            </div>
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-icon"><i class="fas fa-male"></i></div>
+                <div class="stat-number" data-target="1112">0</div>
+                <div class="stat-label">Men Empowered</div>
+            </div>
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <div class="stat-number" data-target="8163">0</div>
+                <div class="stat-label">Total People Reached</div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action (SAME - No Changes) -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2>Support Our Mission</h2>
+                <p>Your contribution helps us empower more women and transform communities</p>
+                <div class="cta-buttons">
+                    <a href="donate.html" class="btn-primary"><i class="fas fa-heart"></i> Donate Now</a>
+                    <a href="index.html" class="btn-outline"><i class="fas fa-home"></i> Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (SAME - No Changes) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="logo.jpeg" alt="WISCOD Logo" class="footer-logo">
+                    <p>Empowering women and the less privileged for sustainable community development since 2004.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="programs.html"><i class="fas fa-chevron-right"></i> Programs</a></li>
+                        <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Our Programs</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Peace Building</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Reproductive Health</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Education & Literacy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Skill Acquisition</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WISCOD. All rights reserved. | Women Initiative for Sustainable Community Development</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="contact-script.js"></script>
+</body>
+
+</html>

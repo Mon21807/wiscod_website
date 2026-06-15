@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - WISCOD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f5f5f5; }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed; left: 0; top: 0; width: 280px; height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e); color: white;
+            transition: all 0.3s ease; z-index: 100; overflow-y: auto;
+        }
+        .sidebar-header {
+            padding: 1.5rem; text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar-header img { width: 60px; height: 60px; border-radius: 15px; margin-bottom: 1rem; }
+        .sidebar-header h3 { font-size: 1.1rem; }
+        .sidebar-header p { font-size: 0.7rem; opacity: 0.7; }
+        .sidebar-menu { padding: 1.5rem; }
+        .menu-item {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 0.8rem 1rem; border-radius: 12px;
+            color: rgba(255,255,255,0.8); transition: all 0.3s ease;
+            margin-bottom: 0.5rem; cursor: pointer;
+        }
+        .menu-item:hover { background: rgba(235,27,27,0.2); transform: translateX(5px); }
+        .menu-item.active { background: #eb1b1b; color: white; }
+        .menu-item i { width: 24px; }
+        .logout-btn { margin-top: 2rem; background: rgba(255,255,255,0.1); }
+
+        /* ── Main Content ── */
+        .main-content { margin-left: 280px; padding: 2rem; }
+        .content-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 2rem; background: white; padding: 1rem 2rem;
+            border-radius: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .content-header h1 { font-size: 1.5rem; color: #1a1a2e; }
+        .header-badge {
+            background: #eb1b1b; color: white;
+            padding: 0.5rem 1rem; border-radius: 30px; font-size: 0.8rem;
+        }
+
+        /* ── Stats Grid ── */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white; padding: 1.5rem; border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(235,27,27,0.15); }
+        .stat-icon {
+            width: 50px; height: 50px; background: rgba(235,27,27,0.1);
+            border-radius: 15px; display: flex; align-items: center;
+            justify-content: center; margin-bottom: 1rem;
+        }
+        .stat-icon i { font-size: 1.5rem; color: #eb1b1b; }
+        .stat-card h3 { font-size: 1.8rem; font-weight: 800; color: #1a1a2e; margin-bottom: 0.3rem; }
+        .stat-card p { color: #666; font-size: 0.8rem; }
+
+        /* ── Recent Activities Table ── */
+        .section-card {
+            background: white; border-radius: 20px; padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 1.5rem;
+        }
+        .section-title {
+            font-size: 1rem; font-weight: 700; color: #1a1a2e;
+            margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .section-title i { color: #eb1b1b; }
+        .activity-table { width: 100%; border-collapse: collapse; }
+        .activity-table th {
+            text-align: left; padding: 0.6rem 0.8rem; font-size: 0.72rem;
+            color: #999; text-transform: uppercase; letter-spacing: 0.05em;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .activity-table td {
+            padding: 0.75rem 0.8rem; font-size: 0.82rem; color: #333;
+            border-bottom: 1px solid #f8f8f8; vertical-align: middle;
+        }
+        .activity-table tr:last-child td { border-bottom: none; }
+        .activity-table tr:hover td { background: #fafafa; }
+        .badge-pill {
+            background: rgba(235,27,27,0.1); color: #eb1b1b;
+            padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.68rem;
+            font-weight: 600; white-space: nowrap;
+        }
+        .empty-row td { text-align: center; color: #bbb; padding: 2rem; }
+
+        /* ── Spinner ── */
+        .spin-wrap { display: flex; align-items: center; gap: 0.5rem; color: #eb1b1b; font-size: 0.85rem; }
+        .spin-wrap i { animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Quick Action Card ── */
+        .quick-action {
+            display: flex; align-items: center; gap: 1rem;
+            background: linear-gradient(135deg, #eb1b1b, #c41515);
+            border-radius: 16px; padding: 1.2rem 1.5rem;
+            color: white; cursor: pointer; transition: all 0.3s;
+            border: none; width: 100%; font-family: 'Inter', sans-serif;
+        }
+        .quick-action:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(235,27,27,0.35); }
+        .quick-action i { font-size: 1.4rem; }
+        .quick-action-text h4 { font-size: 0.95rem; font-weight: 700; }
+        .quick-action-text p { font-size: 0.72rem; opacity: 0.85; margin-top: 0.1rem; }
+
+        /* ── Menu Toggle ── */
+        .menu-toggle {
+            display: none; position: fixed; top: 1rem; left: 1rem; z-index: 101;
+            background: #eb1b1b; color: white; border: none;
+            width: 45px; height: 45px; border-radius: 12px;
+            cursor: pointer; font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; align-items: center; justify-content: center; }
+            .sidebar { left: -280px; }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0; padding: 1rem; padding-top: 5rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .content-header { flex-direction: column; gap: 1rem; text-align: center; }
+            .activity-table th:nth-child(3),
+            .activity-table td:nth-child(3) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+<!-- ══ SIDEBAR ══════════════════════════════════ -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="../logo.jpeg" alt="WISCOD Logo" onerror="this.style.display='none'">
+        <h3>WISCOD Admin</h3>
+        <p id="adminName">Welcome, Admin</p>
+    </div>
+    <div class="sidebar-menu">
+        <div class="menu-item active" data-page="dashboard">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </div>
+        <div class="menu-item" data-page="activities">
+            <i class="fas fa-calendar-alt"></i> Manage Activities
+        </div>
+        <div class="menu-item logout-btn" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </div>
+    </div>
+</div>
+
+<!-- ══ MAIN CONTENT ══════════════════════════════ -->
+<div class="main-content" id="mainContent">
+
+    <!-- Dashboard View -->
+    <div id="dashboardView">
+
+        <div class="content-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+            <div class="header-badge"><i class="fas fa-user-shield"></i> Admin Online</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h3 id="totalActivities">
+                    <span class="spin-wrap"><i class="fas fa-circle-notch"></i></span>
+                </h3>
+                <p>Total Activities</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3 id="currentYear">—</h3>
+                <p>Current Year</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-clock"></i></div>
+                <h3 id="currentDate">—</h3>
+                <p>Today's Date</p>
+            </div>
+        </div>
+
+        <!-- Recent Activities Table -->
+        <div class="section-card">
+            <div class="section-title">
+                <i class="fas fa-list"></i> Recent Activities
+            </div>
+            <div id="tableWrap">
+                <div class="spin-wrap" style="padding:1.5rem 0">
+                    <i class="fas fa-circle-notch"></i> Loading activities...
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Action -->
+        <button class="quick-action" onclick="showView('activities')">
+            <i class="fas fa-plus-circle"></i>
+            <div class="quick-action-text">
+                <h4>Add New Activity</h4>
+                <p>Go to Manage Activities to add, edit or delete</p>
+            </div>
+        </button>
+
+    </div>
+
+    <!-- Activities View (iframe) -->
+    <div id="activitiesView" style="display:none;">
+        <iframe src="activities-admin.html"
+            style="width:100%; min-height:85vh; border:none; border-radius:20px; background:white;">
+        </iframe>
+    </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════
+const API_URL = 'activities_api.php';
+
+// ══════════════════════════════════════════════
+//  SESSION CHECK
+// ══════════════════════════════════════════════
+(function checkLogin() {
+    if (!sessionStorage.getItem('adminLoggedIn')) {
+        window.location.href = 'login.html';
+    }
+    const user = sessionStorage.getItem('adminUsername') || 'Admin';
+    document.getElementById('adminName').textContent = 'Welcome, ' + user;
+})();
+
+// ══════════════════════════════════════════════
+//  DATE / YEAR
+// ══════════════════════════════════════════════
+const today = new Date();
+document.getElementById('currentDate').textContent =
+    today.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+document.getElementById('currentYear').textContent = today.getFullYear();
+
+// ══════════════════════════════════════════════
+//  FETCH STATS + TABLE FROM DATABASE
+// ══════════════════════════════════════════════
+async function loadDashboardData() {
+    try {
+        const res  = await fetch(API_URL);
+        const json = await res.json();
+
+        if (!json.success) throw new Error(json.message);
+
+        const activities = json.data;
+
+        // Total count
+        document.getElementById('totalActivities').textContent = activities.length;
+
+        // Table
+        renderTable(activities);
+
+    } catch (err) {
+        document.getElementById('totalActivities').textContent = 'Error';
+        document.getElementById('tableWrap').innerHTML =
+            `<p style="color:#ef4444;font-size:0.85rem;padding:1rem 0">
+                <i class="fas fa-exclamation-triangle"></i>
+                Could not load data. Make sure PHP server is running.
+            </p>`;
+    }
+}
+
+// ══════════════════════════════════════════════
+//  RENDER TABLE
+// ══════════════════════════════════════════════
+function esc(t) {
+    if (!t) return '';
+    return String(t)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderTable(activities) {
+    const wrap = document.getElementById('tableWrap');
+
+    if (!activities.length) {
+        wrap.innerHTML = `<table class="activity-table">
+            <thead><tr>
+                <th>#</th><th>Title</th><th>Badge</th><th>Date</th>
+            </tr></thead>
+            <tbody><tr class="empty-row">
+                <td colspan="4">No activities found. Add your first one!</td>
+            </tr></tbody>
+        </table>`;
+        return;
+    }
+
+    // Show only latest 5 on dashboard
+    const latest = activities.slice(0, 5);
+
+    const rows = latest.map((a, i) => `
+        <tr>
+            <td style="color:#bbb;font-size:0.75rem">${i + 1}</td>
+            <td>
+                <span style="font-weight:600">${esc(a.title)}</span>
+                ${a.highlights
+                    ? `<br><span style="font-size:0.7rem;color:#999">${esc(a.highlights.split(',')[0].trim())}</span>`
+                    : ''}
+            </td>
+            <td><span class="badge-pill"><i class="${esc(a.icon || 'fas fa-tag')}"></i> ${esc(a.badge || 'Event')}</span></td>
+            <td style="color:#666;white-space:nowrap">${esc(a.date)}</td>
+        </tr>`).join('');
+
+    const moreRow = activities.length > 5
+        ? `<tr><td colspan="4" style="text-align:center;padding:0.6rem;font-size:0.75rem;color:#eb1b1b;cursor:pointer"
+              onclick="showView('activities')">
+              + ${activities.length - 5} more — View All
+           </td></tr>`
+        : '';
+
+    wrap.innerHTML = `
+        <table class="activity-table">
+            <thead><tr>
+                <th>#</th><th>Title</th><th>Badge</th><th>Date</th>
+            </tr></thead>
+            <tbody>${rows}${moreRow}</tbody>
+        </table>`;
+}
+
+// ══════════════════════════════════════════════
+//  SIDEBAR NAVIGATION
+// ══════════════════════════════════════════════
+const views = {
+    dashboard:  document.getElementById('dashboardView'),
+    activities: document.getElementById('activitiesView')
+};
+
+function showView(name) {
+    Object.values(views).forEach(v => v.style.display = 'none');
+    views[name].style.display = 'block';
+    document.querySelectorAll('.menu-item[data-page]').forEach(el => el.classList.remove('active'));
+    const active = document.querySelector(`.menu-item[data-page="${name}"]`);
+    if (active) active.classList.add('active');
+    if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('active');
+}
+
+document.querySelectorAll('.menu-item[data-page]').forEach(item => {
+    item.addEventListener('click', () => showView(item.dataset.page));
+});
+
+document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('active');
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+    sessionStorage.clear();
+    window.location.href = 'login.html';
+});
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+showView('dashboard');
+loadDashboardData();
+</script>
+</body>
+</html>

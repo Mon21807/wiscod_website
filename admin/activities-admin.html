@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Activities - WISCOD Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f5f5f5; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* ── Toast Notification ── */
+        .toast {
+            position: fixed; top: 1.5rem; right: 1.5rem; z-index: 9999;
+            background: white; border-radius: 14px; padding: 1rem 1.4rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15); display: flex;
+            align-items: center; gap: 0.7rem; min-width: 260px;
+            transform: translateX(120%); transition: transform 0.4s ease;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast.success { border-left: 4px solid #22c55e; }
+        .toast.error   { border-left: 4px solid #ef4444; }
+        .toast-icon.success { color: #22c55e; font-size: 1.2rem; }
+        .toast-icon.error   { color: #ef4444; font-size: 1.2rem; }
+        .toast-msg { font-size: 0.85rem; font-weight: 500; color: #333; }
+
+        /* ── Loading Overlay ── */
+        .loading-overlay {
+            position: fixed; inset: 0; background: rgba(255,255,255,0.7);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 8888; display: none;
+        }
+        .spinner {
+            width: 44px; height: 44px; border: 4px solid #f0f0f0;
+            border-top-color: #eb1b1b; border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Form Card ── */
+        .form-card {
+            background: white; border-radius: 24px; padding: 2rem;
+            margin-bottom: 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .form-title {
+            font-size: 1.3rem; margin-bottom: 1.5rem;
+            display: flex; align-items: center; gap: 0.5rem; color: #1a1a2e;
+        }
+        .form-title i { color: #eb1b1b; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333; }
+        .form-group input,
+        .form-group textarea {
+            width: 100%; padding: 0.8rem 1rem; border: 2px solid #eee;
+            border-radius: 12px; font-family: 'Inter', sans-serif;
+            font-size: 0.9rem; transition: all 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none; border-color: #eb1b1b;
+            box-shadow: 0 5px 20px rgba(235,27,27,0.1);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        /* ── Image Upload ── */
+        .image-upload-area {
+            border: 2px dashed #ddd; border-radius: 16px; padding: 1rem;
+            text-align: center; transition: all 0.3s ease;
+            cursor: pointer; background: #fafafa; margin-top: 0.5rem;
+        }
+        .image-upload-area.drag-over {
+            border-color: #eb1b1b; background: rgba(235,27,27,0.05);
+        }
+        .upload-icon { font-size: 2rem; color: #eb1b1b; margin-bottom: 0.5rem; }
+        .upload-text { color: #666; font-size: 0.8rem; }
+        .image-preview { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+        .preview-item {
+            position: relative; width: 80px; height: 80px;
+            border-radius: 12px; overflow: hidden; border: 2px solid #eee;
+        }
+        .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+        .remove-preview {
+            position: absolute; top: -8px; right: -8px;
+            background: #eb1b1b; color: white; border-radius: 50%;
+            width: 20px; height: 20px; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 0.6rem; cursor: pointer; transition: all 0.3s;
+        }
+        .remove-preview:hover { transform: scale(1.1); }
+        .hidden-input { display: none; }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 0.8rem 1.5rem; border: none; border-radius: 12px;
+            font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-family: 'Inter', sans-serif; font-size: 0.85rem;
+        }
+        .btn-primary { background: linear-gradient(135deg, #eb1b1b, #c41515); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(235,27,27,0.3); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-secondary { background: #f0f0f0; color: #333; }
+        .btn-secondary:hover { background: #e0e0e0; }
+        .btn-danger { background: #ffebee; color: #c62828; }
+        .btn-danger:hover { background: #ffcdd2; }
+
+        /* ── Activities List ── */
+        .activities-list {
+            background: white; border-radius: 24px; padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-top: 2rem;
+        }
+        .activity-item {
+            background: #f8f9fa; border-radius: 16px; padding: 1.5rem;
+            margin-bottom: 1rem; transition: all 0.3s ease;
+        }
+        .activity-item:hover { transform: translateX(5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .activity-header {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;
+        }
+        .activity-title { font-size: 1rem; font-weight: 700; color: #1a1a2e; }
+        .activity-badge {
+            background: rgba(235,27,27,0.1); color: #eb1b1b;
+            padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem;
+            display: inline-flex; align-items: center; gap: 0.3rem;
+        }
+        .activity-date {
+            font-size: 0.75rem; color: #666; margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .activity-desc { color: #555; font-size: 0.8rem; margin-bottom: 0.8rem; line-height: 1.4; }
+        .activity-stats { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .activity-stat {
+            font-size: 0.65rem; background: white; padding: 0.2rem 0.6rem;
+            border-radius: 20px; display: inline-flex; align-items: center; gap: 0.3rem;
+        }
+        .activity-actions { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+        .image-preview-small { display: flex; gap: 0.3rem; margin-top: 0.5rem; }
+        .img-thumb { width: 35px; height: 35px; border-radius: 6px; object-fit: cover; border: 1px solid #eee; }
+        .empty-state { text-align: center; padding: 2rem; color: #999; }
+
+        .count-badge {
+            background: #eb1b1b; color: white; font-size: 0.7rem;
+            padding: 0.15rem 0.6rem; border-radius: 20px; margin-left: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+    <i class="toast-icon fas fa-check-circle" id="toastIcon"></i>
+    <span class="toast-msg" id="toastMsg"></span>
+</div>
+
+<div class="container">
+
+    <!-- ══ ADD / EDIT FORM ══════════════════════════ -->
+    <div class="form-card">
+        <div class="form-title">
+            <i class="fas fa-plus-circle" id="formIcon"></i>
+            <span id="formTitle">Add New Activity</span>
+        </div>
+
+        <input type="hidden" id="editId" value="">
+
+        <div class="form-group">
+            <label>Activity Title *</label>
+            <input type="text" id="title" placeholder="e.g., World Menstrual Hygiene Day Celebration">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Date / Month *</label>
+                <input type="text" id="date" placeholder="e.g., May 28, 2024 or Ongoing">
+            </div>
+            <div class="form-group">
+                <label>Badge Text</label>
+                <input type="text" id="badge" placeholder="e.g., Health & Hygiene">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Description *</label>
+            <textarea id="description" rows="3" placeholder="Describe the activity..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Highlights <small style="color:#999">(separate with commas)</small></label>
+            <input type="text" id="highlights" placeholder="e.g., 360+ Girls Reached, Sanitary Pads Distributed">
+        </div>
+
+        <!-- Image 1 -->
+        <div class="form-group">
+            <label>Main Image</label>
+            <div class="image-upload-area" id="uploadArea1">
+                <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <div class="upload-text">Drag & drop image here or click to browse</div>
+                <div class="image-preview" id="preview1"></div>
+                <input type="file" class="hidden-input" id="fileInput1" accept="image/*">
+                <input type="hidden" id="image1" value="">
+            </div>
+        </div>
+
+        <!-- Image 2 -->
+        <div class="form-group">
+            <label>Secondary Image 1</label>
+            <div class="image-upload-area" id="uploadArea2">
+                <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <div class="upload-text">Drag & drop image here or click to browse</div>
+                <div class="image-preview" id="preview2"></div>
+                <input type="file" class="hidden-input" id="fileInput2" accept="image/*">
+                <input type="hidden" id="image2" value="">
+            </div>
+        </div>
+
+        <!-- Image 3 -->
+        <div class="form-group">
+            <label>Secondary Image 2</label>
+            <div class="image-upload-area" id="uploadArea3">
+                <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <div class="upload-text">Drag & drop image here or click to browse</div>
+                <div class="image-preview" id="preview3"></div>
+                <input type="file" class="hidden-input" id="fileInput3" accept="image/*">
+                <input type="hidden" id="image3" value="">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Icon Class (Font Awesome)</label>
+            <input type="text" id="icon" value="fas fa-calendar-alt" placeholder="fas fa-calendar-alt">
+        </div>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="saveBtn">
+                <i class="fas fa-save"></i> <span id="saveBtnText">Save Activity</span>
+            </button>
+            <button id="cancelEdit" class="btn btn-secondary" style="display:none;">
+                <i class="fas fa-times"></i> Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- ══ ACTIVITIES LIST ══════════════════════════ -->
+    <div class="activities-list">
+        <div class="form-title">
+            <i class="fas fa-list" style="color:#eb1b1b"></i>
+            All Recent Activities
+            <span class="count-badge" id="countBadge">0</span>
+        </div>
+        <div id="activitiesList">
+            <div class="empty-state">
+                <i class="fas fa-spinner fa-spin" style="font-size:2rem;margin-bottom:0.5rem;display:block;color:#eb1b1b"></i>
+                Loading activities...
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  CONFIG — apna API path set karein
+// ══════════════════════════════════════════════
+const API_URL = 'activities_api.php';
+
+// ══════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════
+function showToast(msg, type = 'success') {
+    const toast = document.getElementById('toast');
+    const icon  = document.getElementById('toastIcon');
+    const text  = document.getElementById('toastMsg');
+    toast.className = `toast ${type}`;
+    icon.className  = `toast-icon fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} ${type}`;
+    text.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ══════════════════════════════════════════════
+//  LOADING
+// ══════════════════════════════════════════════
+function setLoading(on) {
+    document.getElementById('loadingOverlay').style.display = on ? 'flex' : 'none';
+    document.getElementById('saveBtn').disabled = on;
+}
+
+// ══════════════════════════════════════════════
+//  IMAGE UPLOAD HANDLER
+// ══════════════════════════════════════════════
+function setupImageUpload(uploadAreaId, fileInputId, previewId, hiddenInputId, defaultImage = '') {
+    const uploadArea  = document.getElementById(uploadAreaId);
+    const fileInput   = document.getElementById(fileInputId);
+    const previewDiv  = document.getElementById(previewId);
+    const hiddenInput = document.getElementById(hiddenInputId);
+
+    function updatePreview(src) {
+        previewDiv.innerHTML = '';
+        if (!src) return;
+        const div = document.createElement('div');
+        div.className = 'preview-item';
+        div.innerHTML = `
+            <img src="${src}" alt="Preview" onerror="this.src='https://placehold.co/80x80/f0f0f0/999?text=Img'">
+            <div class="remove-preview"><i class="fas fa-times"></i></div>`;
+        div.querySelector('.remove-preview').addEventListener('click', e => {
+            e.stopPropagation();
+            hiddenInput.value = '';
+            updatePreview('');
+        });
+        previewDiv.appendChild(div);
+        hiddenInput.value = src;
+    }
+
+    function handleFile(file) {
+        if (!file?.type.startsWith('image/')) { showToast('Please select an image file only!', 'error'); return; }
+        const reader = new FileReader();
+        reader.onload = e => updatePreview(e.target.result);
+        reader.readAsDataURL(file);
+    }
+
+    uploadArea.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); fileInput.value = ''; });
+    uploadArea.addEventListener('dragover',  e => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
+    uploadArea.addEventListener('dragleave', ()  => uploadArea.classList.remove('drag-over'));
+    uploadArea.addEventListener('drop', e => {
+        e.preventDefault(); uploadArea.classList.remove('drag-over');
+        if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+
+    updatePreview(defaultImage);
+}
+
+// ══════════════════════════════════════════════
+//  FETCH ALL ACTIVITIES
+// ══════════════════════════════════════════════
+async function loadActivities() {
+    try {
+        const res  = await fetch(API_URL);
+        const json = await res.json();
+        if (json.success) renderActivities(json.data);
+        else showToast('Load nahi hua: ' + json.message, 'error');
+    } catch (err) {
+        document.getElementById('activitiesList').innerHTML =
+            `<div class="empty-state"><i class="fas fa-exclamation-triangle" style="color:#ef4444;font-size:2rem;display:block;margin-bottom:0.5rem"></i>Could not connect to server. Please start the PHP server.</div>`;
+    }
+}
+
+// ══════════════════════════════════════════════
+//  RENDER LIST
+// ══════════════════════════════════════════════
+function esc(t) {
+    if (!t) return '';
+    return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderActivities(activities) {
+    document.getElementById('countBadge').textContent = activities.length;
+    const container = document.getElementById('activitiesList');
+
+    if (!activities.length) {
+        container.innerHTML = `<div class="empty-state">
+            <i class="fas fa-calendar-alt" style="font-size:2rem;margin-bottom:0.5rem;display:block"></i>
+            No activities yet. Add your first one above!
+        </div>`;
+        return;
+    }
+
+    container.innerHTML = activities.map(a => {
+        const highlights = a.highlights
+            ? a.highlights.split(',').map(h =>
+                `<span class="activity-stat"><i class="fas fa-check-circle" style="color:#22c55e"></i> ${esc(h.trim())}</span>`
+              ).join('')
+            : '';
+
+        const desc = esc(a.description);
+        const shortDesc = desc.length > 130 ? desc.substring(0,130) + '…' : desc;
+
+        const images = [a.image1, a.image2, a.image3].filter(Boolean).map(src =>
+            `<img src="${src}" class="img-thumb" onerror="this.style.display='none'" alt="">`
+        ).join('');
+
+        return `
+        <div class="activity-item" id="item-${a.id}">
+            <div class="activity-header">
+                <div class="activity-title">${esc(a.title)}</div>
+                <div class="activity-badge"><i class="${esc(a.icon || 'fas fa-calendar-alt')}"></i> ${esc(a.badge || 'Event')}</div>
+            </div>
+            <div class="activity-date"><i class="fas fa-calendar"></i> ${esc(a.date)}</div>
+            <div class="activity-desc">${shortDesc}</div>
+            ${highlights ? `<div class="activity-stats">${highlights}</div>` : ''}
+            ${images ? `<div class="image-preview-small">${images}</div>` : ''}
+            <div class="activity-actions">
+                <button class="btn btn-secondary" onclick="editActivity(${a.id})"><i class="fas fa-edit"></i> Edit</button>
+                <button class="btn btn-danger"    onclick="deleteActivity(${a.id})"><i class="fas fa-trash"></i> Delete</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ══════════════════════════════════════════════
+//  SAVE (ADD / UPDATE)
+// ══════════════════════════════════════════════
+document.getElementById('saveBtn').addEventListener('click', async () => {
+    const editId      = document.getElementById('editId').value;
+    const title       = document.getElementById('title').value.trim();
+    const date        = document.getElementById('date').value.trim();
+    const description = document.getElementById('description').value.trim();
+
+    if (!title || !date || !description) {
+        showToast('Title, Date and Description are required!', 'error');
+        return;
+    }
+
+    const payload = {
+        title, date, description,
+        badge:      document.getElementById('badge').value.trim(),
+        highlights: document.getElementById('highlights').value.trim(),
+        icon:       document.getElementById('icon').value.trim() || 'fas fa-calendar-alt',
+        image1:     document.getElementById('image1').value,
+        image2:     document.getElementById('image2').value,
+        image3:     document.getElementById('image3').value,
+    };
+
+    if (editId) payload.id = parseInt(editId);
+
+    setLoading(true);
+    try {
+        const res  = await fetch(API_URL, {
+            method:  editId ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.success) {
+            showToast(json.message);
+            resetForm();
+            loadActivities();
+        } else {
+            showToast(json.message || 'Something went wrong!', 'error');
+        }
+    } catch (err) {
+        showToast('Server error: ' + err.message, 'error');
+    } finally {
+        setLoading(false);
+    }
+});
+
+// ══════════════════════════════════════════════
+//  EDIT — form mein data fill karo
+// ══════════════════════════════════════════════
+let _activitiesCache = [];
+
+async function editActivity(id) {
+    // Fresh data le lo agar cache empty hai
+    if (!_activitiesCache.length) {
+        const res  = await fetch(API_URL);
+        const json = await res.json();
+        if (json.success) _activitiesCache = json.data;
+    }
+
+    const a = _activitiesCache.find(x => x.id == id);
+    if (!a) { showToast('Activity not found!', 'error'); return; }
+
+    document.getElementById('editId').value       = a.id;
+    document.getElementById('title').value        = a.title;
+    document.getElementById('date').value         = a.date;
+    document.getElementById('badge').value        = a.badge || '';
+    document.getElementById('description').value  = a.description;
+    document.getElementById('highlights').value   = a.highlights || '';
+    document.getElementById('icon').value         = a.icon || 'fas fa-calendar-alt';
+
+    setupImageUpload('uploadArea1', 'fileInput1', 'preview1', 'image1', a.image1 || '');
+    setupImageUpload('uploadArea2', 'fileInput2', 'preview2', 'image2', a.image2 || '');
+    setupImageUpload('uploadArea3', 'fileInput3', 'preview3', 'image3', a.image3 || '');
+
+    document.getElementById('formTitle').textContent = 'Edit Activity';
+    document.getElementById('formIcon').className    = 'fas fa-edit';
+    document.getElementById('saveBtnText').textContent = 'Update Activity';
+    document.getElementById('cancelEdit').style.display = 'inline-flex';
+    document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════
+//  DELETE
+// ══════════════════════════════════════════════
+async function deleteActivity(id) {
+    if (!confirm('Are you sure you want to delete this activity?')) return;
+    setLoading(true);
+    try {
+        const res  = await fetch(API_URL, {
+            method:  'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({ id })
+        });
+        const json = await res.json();
+        if (json.success) {
+            showToast(json.message);
+            _activitiesCache = _activitiesCache.filter(x => x.id != id);
+            loadActivities();
+        } else {
+            showToast(json.message || 'Delete failed!', 'error');
+        }
+    } catch (err) {
+        showToast('Server error: ' + err.message, 'error');
+    } finally {
+        setLoading(false);
+    }
+}
+
+// ══════════════════════════════════════════════
+//  RESET FORM
+// ══════════════════════════════════════════════
+function resetForm() {
+    document.getElementById('editId').value          = '';
+    document.getElementById('title').value           = '';
+    document.getElementById('date').value            = '';
+    document.getElementById('badge').value           = '';
+    document.getElementById('description').value     = '';
+    document.getElementById('highlights').value      = '';
+    document.getElementById('icon').value            = 'fas fa-calendar-alt';
+    document.getElementById('formTitle').textContent = 'Add New Activity';
+    document.getElementById('formIcon').className    = 'fas fa-plus-circle';
+    document.getElementById('saveBtnText').textContent = 'Save Activity';
+    document.getElementById('cancelEdit').style.display = 'none';
+    setupImageUpload('uploadArea1', 'fileInput1', 'preview1', 'image1', '');
+    setupImageUpload('uploadArea2', 'fileInput2', 'preview2', 'image2', '');
+    setupImageUpload('uploadArea3', 'fileInput3', 'preview3', 'image3', '');
+    _activitiesCache = [];
+}
+
+document.getElementById('cancelEdit').addEventListener('click', resetForm);
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+setupImageUpload('uploadArea1', 'fileInput1', 'preview1', 'image1', '');
+setupImageUpload('uploadArea2', 'fileInput2', 'preview2', 'image2', '');
+setupImageUpload('uploadArea3', 'fileInput3', 'preview3', 'image3', '');
+loadActivities();
+</script>
+</body>
+</html>

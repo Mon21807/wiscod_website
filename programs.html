@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Our Programs - WISCOD</title>
+
+<!-- Favicon - Logo in Browser Tab -->
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="mask-icon" href="safari-pinned-tab.svg" color="#eb1b1b">
+<link rel="shortcut icon" href="favicon.ico">
+<meta name="msapplication-TileColor" content="#eb1b1b">
+<meta name="msapplication-config" content="browserconfig.xml">
+<meta name="theme-color" content="#eb1b1b">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="programs-style.css">
+</head>
+<body>
+
+<!-- ── Lightbox ── -->
+<div class="lb-overlay" id="lbOverlay">
+    <button class="lb-close" id="lbClose"><i class="fas fa-times"></i></button>
+    <button class="lb-nav lb-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+    <img src="" alt="" class="lb-img" id="lbImg">
+    <button class="lb-nav lb-next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
+    <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- ── Header ── -->
+<header class="header">
+    <div class="container nav">
+        <img src="logo.jpeg" alt="Logo" class="logo">
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="programs.html" class="active"><i class="fas fa-project-diagram"></i> Programs</a>
+            <a href="activities.html"><i class="fas fa-calendar-alt"></i> Activities</a>
+            <a href="gallery.html"><i class="fas fa-image"></i> Gallery</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="donate.html" class="donate-btn"><i class="fas fa-heart"></i> Donate Now</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ── Page Header ── -->
+<section class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container page-header-content">
+        <div class="page-header-text" data-aos="fade-up" data-aos-duration="1000">
+            <span class="header-badge"><i class="fas fa-hand-holding-heart"></i> Our Impact</span>
+            <h1>Our <span>Programs</span></h1>
+            <p>Empowering women and the less privileged through sustainable initiatives</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CORE PROGRAMS
+     ══════════════════════════════════════════════ -->
+<section class="core-programs-section">
+    <div class="container">
+
+        <div class="prog-section-heading" data-aos="fade-up">
+            <div class="eyebrow"><i class="fas fa-star"></i> Core Programs</div>
+            <h2>Where Change <em>Begins</em></h2>
+        </div>
+
+        <!-- ─── Program 1: Women Peace Network ─── -->
+        <div class="prog-block" data-aos="fade-up" data-aos-duration="700">
+            <div class="prog-header">
+                <span class="prog-num">01</span>
+                <div class="prog-icon"><i class="fas fa-dove"></i></div>
+                <div class="prog-titles">
+                    <h2>Women Peace Network</h2>
+                    <p>Bringing together women from diverse backgrounds to promote peace, conflict resolution, and community development.</p>
+                </div>
+            </div>
+            <div class="prog-gallery" data-gallery="1">
+                <div class="photo" data-caption="Monthly Peace Meeting">
+                    <img src="images/cbt4.JPG" alt="Peace Network Meeting" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">01</div>
+                </div>
+                <div class="photo" data-caption="Peace Training Session">
+                    <img src="images/cbt2.JPG" alt="Peace Training" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">02</div>
+                </div>
+                <div class="photo" data-caption="Community Dialogue">
+                    <img src="images/cbt6.JPG" alt="Community Dialogue" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">03</div>
+                </div>
+                <div class="photo" data-caption="Peace Advocacy Walk">
+                    <img src="./images/activity4.JPG" alt="Peace Advocacy" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">04</div>
+                </div>
+            </div>
+            <div class="prog-tags">
+                <span class="prog-tag"><i class="fas fa-users"></i> 150+ Active Members</span>
+                <span class="prog-tag"><i class="fas fa-calendar-alt"></i> Monthly Meetings</span>
+                <span class="prog-tag"><i class="fas fa-hand-peace"></i> 25+ Conflicts Resolved</span>
+            </div>
+        </div>
+
+        <!-- ─── Program 2: Adult Literacy Sessions ─── -->
+        <div class="prog-block" data-aos="fade-up" data-aos-duration="700">
+            <div class="prog-header">
+                <span class="prog-num">02</span>
+                <div class="prog-icon"><i class="fas fa-book-reader"></i></div>
+                <div class="prog-titles">
+                    <h2>Adult Literacy Sessions</h2>
+                    <p>Improving reading, writing, and basic numeracy skills among women in Jos North LGA and beyond.</p>
+                </div>
+            </div>
+            <div class="prog-gallery" data-gallery="2">
+                <div class="photo" data-caption="Reading Class">
+                    <img src="images/coaching2.JPG" alt="Literacy Class" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">01</div>
+                </div>
+                <div class="photo" data-caption="Writing Practice">
+                    <img src="images/coaching1.JPG" alt="Writing Session" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">02</div>
+                </div>
+                <div class="photo" data-caption="Numeracy Skills">
+                    <img src="images/coaching3.JPG" alt="Numeracy Class" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">03</div>
+                </div>
+                <div class="photo" data-caption="Graduation Ceremony">
+                    <img src="images/coaching6.jpg" alt="Graduation" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">04</div>
+                </div>
+            </div>
+            <div class="prog-tags">
+                <span class="prog-tag"><i class="fas fa-map-marker-alt"></i> Babale, Jos North</span>
+                <span class="prog-tag"><i class="fas fa-calendar-alt"></i> Weekly Classes</span>
+                <span class="prog-tag"><i class="fas fa-graduation-cap"></i> 200+ Graduates</span>
+            </div>
+        </div>
+
+        <!-- ─── Program 3: HIV Counseling & Testing (NEW) ─── -->
+        <div class="prog-block" data-aos="fade-up" data-aos-duration="700">
+            <div class="prog-header">
+                <span class="prog-num">03</span>
+                <div class="prog-icon"><i class="fas fa-stethoscope"></i></div>
+                <div class="prog-titles">
+                    <h2>HIV Counseling & Testing Center</h2>
+                    <p>Providing confidential HIV counseling, testing, and referral services to the community.</p>
+                </div>
+            </div>
+            <div class="prog-gallery three" data-gallery="8">
+                <div class="photo" data-caption="HIV Counseling Session">
+                    <img src="images/HIV Counseling and Testing.jpeg" alt="HIV Counseling" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">01</div>
+                </div>
+                <div class="photo" data-caption="HIV Testing">
+                    <img src="images/HIV Counseling and Testing_ii.jpeg" alt="HIV Testing" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">02</div>
+                </div>
+                <div class="photo" data-caption="Awareness Campaign">
+                    <img src="images/HIV Counseling and Testing_iii.jpeg" alt="HIV Awareness" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">03</div>
+                </div>
+                <div class="photo" data-caption="Community Outreach">
+                    <img src="images/HIV Counseling and Testing_iv.jpeg" alt="HIV Outreach" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">04</div>
+                </div>
+            </div>
+            <div class="prog-tags">
+                <span class="prog-tag"><i class="fas fa-chart-line"></i> 36+ People Tested</span>
+                <span class="prog-tag"><i class="fas fa-heartbeat"></i> Confidential Services</span>
+                <span class="prog-tag"><i class="fas fa-clinic-medical"></i> Free Testing</span>
+                <span class="prog-tag"><i class="fas fa-hand-holding-heart"></i> Counseling Support</span>
+            </div>
+        </div>
+
+        <!-- ─── Program 4: Livelihood Activities ─── -->
+        <div class="prog-block" data-aos="fade-up" data-aos-duration="700">
+            <div class="prog-header">
+                <span class="prog-num">04</span>
+                <div class="prog-icon"><i class="fas fa-hands-helping"></i></div>
+                <div class="prog-titles">
+                    <h2>Livelihood Activities</h2>
+                    <p>Providing vocational training to help women achieve economic independence.</p>
+                </div>
+            </div>
+            <div class="prog-gallery" data-gallery="3">
+                <div class="photo" data-caption="Catering Training">
+                    <img src="images/CAT4.JPG" alt="Catering Class" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">01</div>
+                </div>
+                <div class="photo" data-caption="Makeup &amp; Hairdressing">
+                    <img src="images/MAKE_UP5.JPG" alt="Makeup Class" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">02</div>
+                </div>
+                <div class="photo" data-caption="Tailoring Workshop">
+                    <img src="images/TLR5.JPG" alt="Tailoring Class" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">03</div>
+                </div>
+                <div class="photo" data-caption="Entrepreneurship Training">
+                    <img src="images/ORT5.JPG" alt="Business Training" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">04</div>
+                </div>
+            </div>
+            <div class="prog-tags">
+                <span class="prog-tag"><i class="fas fa-utensils"></i> Catering</span>
+                <span class="prog-tag"><i class="fas fa-cut"></i> Makeup &amp; Hair</span>
+                <span class="prog-tag"><i class="fas fa-tshirt"></i> Tailoring</span>
+                <span class="prog-tag"><i class="fas fa-chart-line"></i> Business Skills</span>
+            </div>
+        </div>
+
+        <!-- ─── Program 5: Cosmetology for People with Disabilities ─── -->
+        <div class="prog-block" data-aos="fade-up" data-aos-duration="700">
+            <div class="prog-header">
+                <span class="prog-num">05</span>
+                <div class="prog-icon"><i class="fas fa-universal-access"></i></div>
+                <div class="prog-titles">
+                    <h2>Cosmetology for People with Disabilities</h2>
+                    <p>Specialized cosmetology classes ensuring inclusive learning opportunities for all.</p>
+                </div>
+            </div>
+            <div class="prog-gallery three" data-gallery="4">
+                <div class="photo" data-caption="Cosmetology Training">
+                    <img src="images/COSMETOLOGY1.JPG" alt="Cosmetology Class" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">01</div>
+                </div>
+                <div class="photo" data-caption="Practical Session">
+                    <img src="images/COSMETOLOGY2.JPG" alt="Practical Session" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">02</div>
+                </div>
+                <div class="photo" data-caption="Certification Day">
+                    <img src="images/COSMETOLOGY3.JPG" alt="Graduation" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">03</div>
+                </div>
+                <div class="photo" data-caption="Certification Day">
+                    <img src="images/COSMETOLOGY4.JPG" alt="Graduation" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">04</div>
+                </div>
+            </div>
+            <div class="prog-tags">
+                <span class="prog-tag"><i class="fas fa-heart"></i> Inclusive Learning</span>
+                <span class="prog-tag"><i class="fas fa-certificate"></i> Certification Provided</span>
+                <span class="prog-tag"><i class="fas fa-wheelchair"></i> Accessible Facilities</span>
+            </div>
+        </div>
+
+        <!-- ─── Program 6: Small Scale Business Empowerment Grants ─── -->
+        <div class="prog-block" data-aos="fade-up" data-aos-duration="700">
+            <div class="prog-header">
+                <span class="prog-num">06</span>
+                <div class="prog-icon"><i class="fas fa-coins"></i></div>
+                <div class="prog-titles">
+                    <h2>Small Scale Business Empowerment Grants</h2>
+                    <p>Financial support to women entrepreneurs to start or expand their businesses.</p>
+                </div>
+            </div>
+            <div class="prog-gallery" data-gallery="5">
+                <div class="photo" data-caption="Grant Award Ceremony">
+                    <img src="images/GRANT1.JPG" alt="Grant Ceremony" loading="lazy" style="object-fit: contain;">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">01</div>
+                </div>
+                <div class="photo" data-caption="Business Training">
+                    <img src="images/GRANT2.JPG" alt="Business Training" loading="lazy" style="object-fit: contain;">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">02</div>
+                </div>
+                <div class="photo" data-caption="Women Entrepreneurs">
+                    <img src="images/GRANT3.JPG" alt="Market Day" loading="lazy" style="object-fit: contain;">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">03</div>
+                </div>
+            </div>
+            <div class="prog-tags">
+                <span class="prog-tag"><i class="fas fa-chart-line"></i> 100+ Businesses</span>
+                <span class="prog-tag"><i class="fas fa-hand-holding-usd"></i> Grants Distributed</span>
+                <span class="prog-tag"><i class="fas fa-trophy"></i> 80% Success Rate</span>
+            </div>
+        </div>
+
+        <!-- ─── Program 7: Menstrual Care & Hygiene Program ─── -->
+        <div class="prog-block" data-aos="fade-up" data-aos-duration="700">
+            <div class="prog-header">
+                <span class="prog-num">07</span>
+                <div class="prog-icon"><i class="fas fa-female"></i></div>
+                <div class="prog-titles">
+                    <h2>Menstrual Care &amp; Hygiene Program</h2>
+                    <p>Educating teenage girls about menstrual health and hygiene awareness.</p>
+                </div>
+            </div>
+            <div class="prog-gallery" data-gallery="6">
+                <div class="photo" data-caption="Awareness Session">
+                    <img src="images/MCC_2022_4.jpg" alt="Awareness Session" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">01</div>
+                </div>
+                <div class="photo" data-caption="Sanitary Pad Distribution">
+                    <img src="images/MCC_2021_3.jpg" alt="Distribution" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">02</div>
+                </div>
+                <div class="photo" data-caption="School Outreach">
+                    <img src="images/MCC_2021_7.jpg" alt="School Program" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">03</div>
+                </div>
+                <div class="photo" data-caption="Community Meeting">
+                    <img src="images/MCC_2022_2.jpg" alt="Community Meeting" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">04</div>
+                </div>
+            </div>
+            <div class="prog-tags">
+                <span class="prog-tag"><i class="fas fa-map-marker-alt"></i> Babale, Jos North</span>
+                <span class="prog-tag"><i class="fas fa-map-marker-alt"></i> Mai Adiko, Jos South</span>
+                <span class="prog-tag"><i class="fas fa-map-marker-alt"></i> Gindiri, Mangu LGA</span>
+            </div>
+        </div>
+
+        <!-- ─── Program 8: Safe Emergency Delivery Caregivers Program ─── -->
+        <div class="prog-block" data-aos="fade-up" data-aos-duration="700">
+            <div class="prog-header">
+                <span class="prog-num">08</span>
+                <div class="prog-icon"><i class="fas fa-baby"></i></div>
+                <div class="prog-titles">
+                    <h2>Safe Emergency Delivery Caregivers Program</h2>
+                    <p>Training community members to provide safe emergency delivery care for women.</p>
+                </div>
+            </div>
+            <div class="prog-gallery" data-gallery="7">
+                <div class="photo" data-caption="Caregiver Training">
+                    <img src="images/LIT1.JPG" alt="Training Session" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">01</div>
+                </div>
+                <div class="photo" data-caption="Practical Demonstration">
+                    <img src="images/LIT2.JPG" alt="Practical Demo" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">02</div>
+                </div>
+                <div class="photo" data-caption="Monthly Meeting">
+                    <img src="images/LIT3.JPG" alt="Monthly Meeting" loading="lazy">
+                    <div class="ph-grad"></div><div class="ph-glare"></div>
+                    <div class="ph-frame"><span></span></div>
+                    <div class="ph-badge">03</div>
+                </div>
+            </div>
+            <div class="prog-tags">
+                <span class="prog-tag"><i class="fas fa-clinic-medical"></i> Babale, Jos North</span>
+                <span class="prog-tag"><i class="fas fa-clinic-medical"></i> Mai Adiko, Jos South</span>
+                <span class="prog-tag"><i class="fas fa-clinic-medical"></i> Gindiri, Mangu LGA</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- ══ END CORE PROGRAMS ══ -->
+
+<!-- ── Impact Stats ── -->
+<section class="impact-stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="0">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="stat-number" data-target="18">0</div>
+                <div class="stat-label">Years of Service</div>
+            </div>
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-icon"><i class="fas fa-female"></i></div>
+                <div class="stat-number" data-target="7051">0</div>
+                <div class="stat-label">Women Empowered</div>
+            </div>
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-icon"><i class="fas fa-male"></i></div>
+                <div class="stat-number" data-target="1112">0</div>
+                <div class="stat-label">Men Empowered</div>
+            </div>
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <div class="stat-number" data-target="8163">0</div>
+                <div class="stat-label">Total People Reached</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content" data-aos="zoom-in">
+            <h2>Support Our Programs</h2>
+            <p>Your donation helps us reach more women and communities in need</p>
+            <div class="cta-buttons">
+                <a href="donate.html" class="btn-primary"><i class="fas fa-heart"></i> Donate Now</a>
+                <a href="contact.html" class="btn-outline"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="logo.jpeg" alt="WISCOD Logo" class="footer-logo">
+                <p>Empowering women and the less privileged for sustainable community development since 2004.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="programs.html"><i class="fas fa-chevron-right"></i> Programs</a></li>
+                    <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Our Programs</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Peace Building</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Reproductive Health</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Education &amp; Literacy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Skill Acquisition</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 WISCOD. All rights reserved. | Women Initiative for Sustainable Community Development</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="programs-script.js"></script>
+</body>
+</html>
